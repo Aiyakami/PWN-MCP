@@ -1,0 +1,19 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ctf-debugger"
+version = "0.1.0"
+description = "CTF Debugger MCP Server - SSH-based remote debugging tool for CTF challenges"
+requires-python = ">=3.10"
+dependencies = [
+    "mcp",
+    "paramiko",
+]
+
+[project.scripts]
+ctf-debugger = "src.server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src"]
